@@ -1,0 +1,365 @@
+:root {
+    --primary: #FF6B35;
+    --primary-dark: #E85A2A;
+    --secondary: #2563EB;
+    --accent: #7C3AED;
+    --background: #F8FAFC;
+    --text: #0F172A;
+    --text-light: #64748B;
+    --white: #FFFFFF;
+    --glass: rgba(255, 255, 255, 0.8);
+    --shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.1);
+    --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+    line-height: 1.2;
+    font-weight: 800;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* Animations */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+/* Base Styles */
+section {
+    padding: 100px 0;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.hero {
+    padding: 160px 0 100px;
+    background: radial-gradient(circle at top right, rgba(255, 107, 53, 0.05), transparent),
+        radial-gradient(circle at bottom left, rgba(37, 99, 235, 0.05), transparent);
+}
+
+.hero h1 {
+    font-size: 4.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.subtitle {
+    font-size: 1.25rem;
+    color: var(--text-light);
+    max-width: 800px;
+    margin: 0 auto 3rem;
+}
+
+.hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+    margin-bottom: 4rem;
+}
+
+.stat-item h3 {
+    font-size: 2.5rem;
+    color: var(--primary);
+}
+
+.stat-item p {
+    font-weight: 600;
+    color: var(--text-light);
+}
+
+/* Pain Points Section */
+.challenges {
+    background: var(--white);
+}
+
+.section-title {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 4rem;
+}
+
+.challenge-card {
+    padding: 2rem;
+    background: var(--background);
+    border-radius: 20px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    transition: var(--transition);
+}
+
+.challenge-card:hover {
+    transform: translateY(-10px);
+    background: var(--white);
+    box-shadow: var(--shadow);
+    border-color: var(--primary);
+}
+
+.challenge-card p {
+    font-weight: 600;
+}
+
+.reassurance {
+    background: linear-gradient(135deg, #0F172A, #1E293B);
+    color: var(--white);
+    text-align: center;
+    padding: 80px 0;
+}
+
+.reassurance h2 {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+}
+
+.reassurance p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+/* Learning Outcomes */
+.outcomes {
+    background: var(--background);
+}
+
+.outcome-list {
+    list-style: none;
+    margin-top: 3rem;
+}
+
+.outcome-item {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    background: var(--white);
+    padding: 1.5rem 2rem;
+    border-radius: 15px;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    transition: var(--transition);
+}
+
+.outcome-item:hover {
+    padding-left: 2.5rem;
+    border-color: var(--primary);
+}
+
+.outcome-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 107, 53, 0.1);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-weight: 800;
+}
+
+/* Inclusions */
+.inclusions {
+    background: var(--background);
+}
+
+.inclusion-card {
+    background: var(--white);
+    padding: 2.5rem;
+    border-radius: 20px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.inclusion-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--primary);
+    transform: scaleY(0);
+    transition: var(--transition);
+}
+
+.inclusion-card:hover::before {
+    transform: scaleY(1);
+}
+
+.inclusion-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.summary-strip {
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    color: var(--white);
+    padding: 2rem 0;
+    margin-top: 60px;
+    font-weight: 700;
+}
+
+.summary-strip .container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+/* Trainer & About */
+.trainer {
+    background: var(--white);
+    padding: 100px 0;
+}
+
+.bio-card {
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+    background: var(--background);
+    padding: 3rem;
+    border-radius: 30px;
+    margin-top: 3rem;
+}
+
+.bio-img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid var(--white);
+    box-shadow: var(--shadow);
+}
+
+.bio-content h3 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.cta {
+    padding: 120px 0;
+    background: radial-gradient(circle at center, rgba(255, 107, 53, 0.1), transparent);
+}
+
+.cta h2 {
+    font-size: 3.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.footer {
+    background: #0F172A;
+    color: var(--white);
+    padding: 60px 0 20px;
+    text-align: center;
+}
+
+.footer p {
+    opacity: 0.6;
+    font-size: 0.9rem;
+}
+
+.btn {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: var(--transition);
+    cursor: pointer;
+    border: none;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 14px 0 rgba(255, 107, 53, 0.39);
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(255, 107, 53, 0.5);
+}
+
+.nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    padding: 1.5rem 0;
+}
+
+.logo {
+    height: 40px;
+    display: block;
+    margin: 0 auto;
+}
+
+.text-gradient {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 0 1.5rem;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero-stats {
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .bio-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 2rem;
+    }
+
+    .summary-strip .container {
+        justify-content: center;
+        text-align: center;
+        gap: 0.5rem;
+    }
+
+    .cta h2 {
+        font-size: 2.2rem;
+    }
+}
